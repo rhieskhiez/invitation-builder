@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Invitation Template Builder - Create beautiful invitations">
+    <title>Digital Invitation Builder</title>
+    
+    <!-- Google Fonts - Open Source -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome - Open Source Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/builder.css">
+    <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="builder-header" role="banner">
+        <div class="header-container">
+            <h1 class="logo">
+                <i class="fas fa-envelope-open-text"></i>
+                Invitation Builder
+            </h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="previewBtn" aria-label="Preview invitation">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button class="btn btn-primary" id="saveBtn" aria-label="Save invitation">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn btn-success" id="exportBtn" aria-label="Export invitation">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Builder Interface -->
+    <main id="main-content" class="builder-container">
+        <!-- Sidebar: Components & Settings -->
+        <aside class="builder-sidebar" role="complementary" aria-label="Builder tools">
+            <!-- Template Selection -->
+            <section class="sidebar-section">
+                <h2 class="section-title">
+                    <i class="fas fa-palette"></i> Choose Template
+                </h2>
+                <div class="template-grid" role="list">
+                    <div class="template-item active" data-template="elegant" role="listitem" tabindex="0">
+                        <div class="template-preview elegant-preview"></div>
+                        <span>Elegant</span>
+                    </div>
+                    <div class="template-item" data-template="modern" role="listitem" tabindex="0">
+                        <div class="template-preview modern-preview"></div>
+                        <span>Modern</span>
+                    </div>
+                    <div class="template-item" data-template="traditional" role="listitem" tabindex="0">
+                        <div class="template-preview traditional-preview"></div>
+                        <span>Traditional</span>
+                    </div>
+                    <div class="template-item" data-template="minimalist" role="listitem" tabindex="0">
+                        <div class="template-preview minimalist-preview"></div>
+                        <span>Minimalist</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Component Library -->
+            <section class="sidebar-section">
+                <h2 class="section-title">
+                    <i class="fas fa-cube"></i> Components
+                </h2>
+                <div class="components-list">
+                    <!-- Text Components -->
+                    <div class="component-category">
+                        <h3>Text Elements</h3>
+                        <div class="draggable-component" draggable="true" data-component="heading" role="button" tabindex="0">
+                            <i class="fas fa-heading"></i> Heading
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="paragraph" role="button" tabindex="0">
+                            <i class="fas fa-paragraph"></i> Paragraph
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="quote" role="button" tabindex="0">
+                            <i class="fas fa-quote-left"></i> Quote
+                        </div>
+                    </div>
+                    
+                    <!-- Media Components -->
+                    <div class="component-category">
+                        <h3>Media</h3>
+                        <div class="draggable-component" draggable="true" data-component="image" role="button" tabindex="0">
+                            <i class="fas fa-image"></i> Image
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="gallery" role="button" tabindex="0">
+                            <i class="fas fa-images"></i> Gallery
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="video" role="button" tabindex="0">
+                            <i class="fas fa-video"></i> Video
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Components -->
+                    <div class="component-category">
+                        <h3>Interactive</h3>
+                        <div class="draggable-component" draggable="true" data-component="rsvp" role="button" tabindex="0">
+                            <i class="fas fa-calendar-check"></i> RSVP Form
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="countdown" role="button" tabindex="0">
+                            <i class="fas fa-clock"></i> Countdown
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="map" role="button" tabindex="0">
+                            <i class="fas fa-map-marked-alt"></i> Map
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="social" role="button" tabindex="0">
+                            <i class="fas fa-share-alt"></i> Social Links
+                        </div>
+                    </div>
+                    
+                    <!-- Layout Components -->
+                    <div class="component-category">
+                        <h3>Layout</h3>
+                        <div class="draggable-component" draggable="true" data-component="divider" role="button" tabindex="0">
+                            <i class="fas fa-grip-lines"></i> Divider
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="spacer" role="button" tabindex="0">
+                            <i class="fas fa-arrows-alt-v"></i> Spacer
+                        </div>
+                        <div class="draggable-component" draggable="true" data-component="columns" role="button" tabindex="0">
+                            <i class="fas fa-columns"></i> Columns
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Style Controls -->
+            <section class="sidebar-section">
+                <h2 class="section-title">
+                    <i class="fas fa-paint-brush"></i> Style Controls
+                </h2>
+                <div class="style-controls">
+                    <!-- Color Scheme -->
+                    <div class="control-group">
+                        <label for="primaryColor">Primary Color</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="primaryColor" value="#D4A574" aria-label="Primary color picker">
+                            <input type="text" id="primaryColorHex" value="#D4A574" aria-label="Primary color hex value">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="secondaryColor">Secondary Color</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="secondaryColor" value="#2C3E50" aria-label="Secondary color picker">
+                            <input type="text" id="secondaryColorHex" value="#2C3E50" aria-label="Secondary color hex value">
+                        </div>
+                    </div>
+                    
+                    <!-- Typography -->
+                    <div class="control-group">
+                        <label for="headingFont">Heading Font</label>
+                        <select id="headingFont" aria-label="Select heading font">
+                            <option value="'Playfair Display', serif">Playfair Display</option>
+                            <option value="'Dancing Script', cursive">Dancing Script</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Inter', sans-serif">Inter</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="bodyFont">Body Font</label>
+                        <select id="bodyFont" aria-label="Select body font">
+                            <option value="'Inter', sans-serif">Inter</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Playfair Display', serif">Playfair Display</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Spacing -->
+                    <div class="control-group">
+                        <label for="spacing">Section Spacing</label>
+                        <input type="range" id="spacing" min="10" max="100" value="40" aria-label="Adjust section spacing">
+                        <span class="range-value">40px</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Canvas Area -->
+        <div class="builder-canvas-wrapper">
+            <div class="canvas-toolbar">
+                <div class="device-preview">
+                    <button class="device-btn active" data-device="desktop" aria-label="Desktop view">
+                        <i class="fas fa-desktop"></i>
+                    </button>
+                    <button class="device-btn" data-device="tablet" aria-label="Tablet view">
+                        <i class="fas fa-tablet-alt"></i>
+                    </button>
+                    <button class="device-btn" data-device="mobile" aria-label="Mobile view">
+                        <i class="fas fa-mobile-alt"></i>
+                    </button>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoomOut" aria-label="Zoom out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <span class="zoom-level">100%</span>
+                    <button id="zoomIn" aria-label="Zoom in">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="builder-canvas" id="builderCanvas">
+                <div class="invitation-container" id="invitationContainer">
+                    <!-- Drop Zone Indicator -->
+                    <div class="drop-zone-indicator">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Drag components here to start building</p>
+                    </div>
+                    
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties Panel -->
+        <aside class="properties-panel" id="propertiesPanel" role="complementary" aria-label="Element properties">
+            <h2 class="panel-title">Element Properties</h2>
+            <div class="properties-content">
+                <p class="empty-state">Select an element to edit its properties</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu" role="menu" aria-hidden="true">
+        <button class="context-menu-item" data-action="edit" role="menuitem">
+            <i class="fas fa-edit"></i> Edit
+        </button>
+        <button class="context-menu-item" data-action="duplicate" role="menuitem">
+            <i class="fas fa-copy"></i> Duplicate
+        </button>
+        <button class="context-menu-item" data-action="delete" role="menuitem">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" data-action="moveUp" role="menuitem">
+            <i class="fas fa-arrow-up"></i> Move Up
+        </button>
+        <button class="context-menu-item" data-action="moveDown" role="menuitem">
+            <i class="fas fa-arrow-down"></i> Move Down
+        </button>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal" role="dialog" aria-labelledby="previewTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="previewTitle">Preview Invitation</h2>
+                <button class="modal-close" aria-label="Close preview">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="previewFrame" title="Invitation preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="spinner" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/components.js"></script>
+    <script src="js/builder.js"></script>
+    <script src="js/export.js"></script>
+</body>
+</html>
